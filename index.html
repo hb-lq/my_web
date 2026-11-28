@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Mời Lễ Tốt Nghiệp - Lâm Thị Quy</title>
+  <title>Thiệp Cưới - Tô Hữu Bằng & Lâm Thị Quy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-pink: #FFF0F5;
-      --card-bg: #FFFDFE;
-      --primary-pink: #FF6B9D;
-      --dark-pink: #D6336C;
-      --soft-pink: #FFD6E5;
-      --pastel-yellow: #FFF3BF;
-      --text-main: #5C3A47;
-      --text-muted: #8E6474;
+      --bg-blush: #FFF8F9;
+      --card-bg: #FFFFFF;
+      --rose-primary: #D98A9C;
+      --rose-dark: #A65267;
+      --rose-soft: #FCE8ED;
+      --gold-accent: #C5A059;
+      --text-main: #4A3B3E;
+      --text-muted: #856E73;
     }
 
     * {
@@ -27,17 +27,17 @@
 
     body {
       font-family: 'Quicksand', sans-serif;
-      background-color: var(--bg-pink);
-      background-image: radial-gradient(#FFC2D6 1.5px, transparent 1.5px), radial-gradient(#FFE0EB 1.5px, #FFF0F5 1.5px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
+      background-color: var(--bg-blush);
+      background-image: radial-gradient(#F3D1DA 1px, transparent 1px), radial-gradient(#F9E4E9 1px, #FFF8F9 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Floating Hearts & Petals */
+    /* Floating Petals */
     .floating-bg {
       position: fixed;
       inset: 0;
@@ -49,15 +49,14 @@
     .floater {
       position: absolute;
       bottom: -40px;
-      font-size: 20px;
-      opacity: 0.65;
+      opacity: 0.55;
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.7; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
       100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
     }
 
@@ -65,14 +64,14 @@
     #envelope-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #FFE3EC 0%, #FFC2D6 100%);
+      background: linear-gradient(135deg, #FDF0F3 0%, #F7D6DF 100%);
       z-index: 1000;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
 
     #envelope-overlay.hidden {
@@ -83,154 +82,184 @@
 
     .envelope-box {
       background: #FFF;
-      border: 3px solid #FF9EBB;
+      border: 2px solid #EBC2CC;
       border-radius: 28px;
-      padding: 36px 28px;
-      max-width: 400px;
+      padding: 40px 28px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(255, 107, 157, 0.25);
-      animation: bounceSlow 2.5s infinite ease-in-out;
+      box-shadow: 0 20px 45px rgba(166, 82, 103, 0.16);
+      animation: floatGentle 3s infinite ease-in-out;
+      position: relative;
     }
 
-    @keyframes bounceSlow {
+    .envelope-box::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid #F3D5DC;
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    @keyframes floatGentle {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-7px); }
     }
 
-    .grad-icon {
-      font-size: 56px;
-      margin-bottom: 12px;
+    .wedding-emblem {
+      font-size: 46px;
+      margin-bottom: 10px;
       display: inline-block;
     }
 
     .envelope-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.2rem;
-      color: var(--dark-pink);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .envelope-couple {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 8px;
     }
 
     .envelope-sub {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 24px;
     }
 
     .btn-open {
-      background: linear-gradient(135deg, #FF75A0 0%, #FF4D88 100%);
+      background: linear-gradient(135deg, #D98A9C 0%, #B86277 100%);
       color: #fff;
       border: none;
-      padding: 14px 32px;
+      padding: 13px 32px;
       border-radius: 999px;
       font-family: 'Quicksand', sans-serif;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(184, 98, 119, 0.3);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
 
     .btn-open:hover {
-      transform: scale(1.05);
-      box-shadow: 0 10px 25px rgba(255, 77, 136, 0.45);
+      transform: scale(1.04);
+      box-shadow: 0 10px 24px rgba(184, 98, 119, 0.4);
     }
 
     /* Main Container */
     .container {
       position: relative;
       z-index: 1;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 28px 16px 60px;
+      padding: 32px 16px 64px;
     }
 
-    /* Music Toggle */
+    /* Music Button */
     .music-btn {
       position: fixed;
       top: 16px;
       right: 16px;
       z-index: 50;
-      background: #fff;
-      border: 2px solid #FFB3C6;
-      color: var(--dark-pink);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #EBC2CC;
+      color: var(--rose-dark);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 8px 15px;
       font-family: 'Quicksand', sans-serif;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.2);
+      box-shadow: 0 4px 12px rgba(166, 82, 103, 0.14);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* Main Card */
+    /* Card Style */
     .card {
       background: var(--card-bg);
-      border: 2.5px solid #FFC2D6;
-      border-radius: 32px;
-      padding: 32px 24px;
-      box-shadow: 0 14px 36px rgba(255, 107, 157, 0.16);
-      margin-bottom: 22px;
+      border: 1.5px solid #F0D2D9;
+      border-radius: 28px;
+      padding: 34px 24px;
+      box-shadow: 0 14px 36px rgba(166, 82, 103, 0.09);
+      margin-bottom: 24px;
       text-align: center;
       position: relative;
     }
 
     .badge {
       display: inline-block;
-      background: var(--soft-pink);
-      color: var(--dark-pink);
+      background: var(--rose-soft);
+      color: var(--rose-dark);
       font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 1px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
     .main-heading {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.8rem;
-      color: var(--dark-pink);
-      line-height: 1.2;
-      margin-bottom: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
-    .graduate-name {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: #FF4D88;
-      margin: 10px 0 18px;
-      text-shadow: 0 2px 10px rgba(255, 107, 157, 0.2);
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      color: var(--rose-dark);
+      line-height: 1.25;
+      margin: 8px 0 14px;
     }
 
-    .core-info {
-      background: #FFF5F8;
-      border: 2px dashed #FF9EBB;
-      border-radius: 22px;
-      padding: 20px 16px;
+    .couple-amp {
+      font-size: 2.2rem;
+      color: var(--gold-accent);
+      margin: 0 8px;
+    }
+
+    .invite-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+
+    .date-banner {
+      background: linear-gradient(135deg, #FFF5F7 0%, #FCE8ED 100%);
+      border: 1.5px dashed #DFA3B2;
+      border-radius: 20px;
+      padding: 18px 16px;
       margin: 18px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
     }
 
-    .info-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-main);
-      flex-wrap: wrap;
+    .date-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--rose-dark);
     }
 
-    .info-icon {
-      font-size: 1.3rem;
+    .date-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* Countdown */
@@ -242,16 +271,17 @@
     }
 
     .time-box {
-      background: linear-gradient(180deg, #FFF 0%, #FFE6EF 100%);
-      border: 2px solid #FFB3C6;
-      border-radius: 18px;
+      background: #FFF9FA;
+      border: 1.5px solid #F0D2D9;
+      border-radius: 16px;
       padding: 12px 6px;
     }
 
     .time-num {
-      font-size: 1.55rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
       font-weight: 700;
-      color: var(--dark-pink);
+      color: var(--rose-dark);
       display: block;
     }
 
@@ -261,7 +291,7 @@
       color: var(--text-muted);
     }
 
-    /* Action Buttons */
+    /* Buttons */
     .btn-group {
       display: flex;
       flex-wrap: wrap;
@@ -270,38 +300,38 @@
       margin-top: 14px;
     }
 
-    .btn-pink {
-      background: var(--primary-pink);
+    .btn-rose {
+      background: linear-gradient(135deg, #D98A9C 0%, #BA6479 100%);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 11px 20px;
+      padding: 11px 22px;
       font-family: 'Quicksand', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 6px 14px rgba(255, 107, 157, 0.28);
-      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 6px 15px rgba(186, 100, 121, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .btn-pink:hover {
-      background: #FF4D88;
+    .btn-rose:hover {
       transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(186, 100, 121, 0.35);
     }
 
     .btn-outline {
       background: #fff;
-      color: var(--dark-pink);
-      border: 2px solid #FF9EBB;
+      color: var(--rose-dark);
+      border: 1.5px solid #DFA3B2;
       border-radius: 999px;
       padding: 9px 18px;
       font-family: 'Quicksand', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -311,26 +341,132 @@
     }
 
     .btn-outline:hover {
-      background: #FFF0F5;
+      background: #FFF5F7;
       transform: translateY(-2px);
     }
 
     /* Section Title */
     .sec-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2rem;
-      color: var(--dark-pink);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+
+    /* Venues Two Columns */
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .venue-grid {
+        grid-template-columns: 1fr;
+      }
+      .couple-names {
+        font-size: 2.55rem;
+      }
+    }
+
+    .venue-box {
+      background: #FFF9FA;
+      border: 1.5px solid #F0D2D9;
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .venue-role {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-accent);
+      margin-bottom: 4px;
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .venue-addr {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.45;
       margin-bottom: 14px;
     }
 
-    /* Map */
     .map-frame {
       width: 100%;
-      height: 230px;
-      border: 2px solid #FFC2D6;
-      border-radius: 20px;
+      height: 220px;
+      border: 1.5px solid #F0D2D9;
+      border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-top: 16px;
+    }
+
+    /* QR Gift Box */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qr-card {
+      background: #FFF9FA;
+      border: 1.5px solid #F0D2D9;
+      border-radius: 22px;
+      padding: 20px 14px;
+    }
+
+    .qr-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+    }
+
+    .qr-img-wrap {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 12px;
+      background: #fff;
+      border: 1.5px solid #EBC2CC;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .bank-info {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 10px;
     }
 
     /* RSVP & Wishes Form */
@@ -344,24 +480,24 @@
       font-weight: 700;
       font-size: 0.88rem;
       margin-bottom: 5px;
-      color: var(--dark-pink);
+      color: var(--rose-dark);
     }
 
     .form-control {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 16px;
-      border: 2px solid #FFD6E5;
+      border-radius: 14px;
+      border: 1.5px solid #F0D2D9;
       font-family: 'Quicksand', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-main);
-      background: #FFF9FB;
+      background: #FFFBFB;
       outline: none;
       transition: border-color 0.2s;
     }
 
     .form-control:focus {
-      border-color: var(--primary-pink);
+      border-color: var(--rose-primary);
     }
 
     .wish-list {
@@ -375,9 +511,9 @@
     }
 
     .wish-item {
-      background: #FFF5F8;
-      border: 1.5px solid #FFD6E5;
-      border-radius: 16px;
+      background: #FFF9FA;
+      border: 1px solid #F0D2D9;
+      border-radius: 14px;
       padding: 12px 14px;
     }
 
@@ -390,15 +526,15 @@
 
     .wish-author {
       font-weight: 700;
-      color: var(--dark-pink);
+      color: var(--rose-dark);
       font-size: 0.92rem;
     }
 
     .wish-tag {
       font-size: 0.75rem;
-      background: #FFE0EB;
-      color: var(--dark-pink);
-      padding: 2px 8px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -406,7 +542,7 @@
     .wish-text {
       font-size: 0.9rem;
       color: var(--text-main);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     canvas#confetti-canvas {
@@ -421,13 +557,13 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--dark-pink);
+      background: var(--rose-dark);
       color: #fff;
       padding: 10px 22px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.9rem;
-      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.35);
+      box-shadow: 0 8px 20px rgba(166, 82, 103, 0.3);
       opacity: 0;
       transition: all 0.35s ease;
       z-index: 2000;
@@ -447,10 +583,11 @@
   <!-- Envelope Cover -->
   <div id="envelope-overlay">
     <div class="envelope-box">
-      <div class="grad-icon">🎓🌸</div>
-      <div class="envelope-title">Thiệp Mời Tốt Nghiệp</div>
-      <p class="envelope-sub">Gửi bạn một chiếc thiệp nhỏ xinh từ<br><strong>Lâm Thị Quy</strong> ✨</p>
-      <button class="btn-open" onclick="openInvitation()">💌 Mở Thiệp Ngay</button>
+      <div class="wedding-emblem">🕊️💍🌸</div>
+      <div class="envelope-title">Thiệp Mời Thành Hôn</div>
+      <div class="envelope-couple">Tô Hữu Bằng &amp; Lâm Thị Quy</div>
+      <p class="envelope-sub">Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi<br>Ngày 25 tháng 01 năm 2027</p>
+      <button class="btn-open" onclick="openInvitation()">💌 Mở Thiệp Cưới</button>
     </div>
   </div>
 
@@ -460,19 +597,19 @@
   <div class="container">
     <!-- Hero Card -->
     <div class="card">
-      <span class="badge">🎀 Graduation Ceremony 🎀</span>
-      <h1 class="main-heading">Lễ Tốt Nghiệp</h1>
-      <div class="graduate-name">✨ Lâm Thị Quy ✨</div>
+      <span class="badge">✨ Save The Date ✨</span>
+      <div class="main-heading">Lễ Thành Hôn</div>
+      <div class="couple-names">
+        Tô Hữu Bằng <span class="couple-amp">&amp;</span> Lâm Thị Quy
+      </div>
+      <p class="invite-quote">
+        “Trăm năm tình viên mãn, bạc đầu nghĩa phu thê.<br>
+        Sự hiện diện của bạn là niềm vinh hạnh lớn nhất của chúng tôi.”
+      </p>
 
-      <div class="core-info">
-        <div class="info-row">
-          <span class="info-icon">🕒</span>
-          <span>14:00 • Thứ Sáu, ngày 20/11/2026</span>
-        </div>
-        <div class="info-row">
-          <span class="info-icon">🏫</span>
-          <span>Trường Đại học Khoa học – Đại học Thái Nguyên</span>
-        </div>
+      <div class="date-banner">
+        <div class="date-main">Thứ Hai • Ngày 25 Tháng 01 Năm 2027</div>
+        <div class="date-sub">Tức ngày 18 tháng Chạp năm Bính Ngọ</div>
       </div>
 
       <!-- Countdown -->
@@ -496,68 +633,140 @@
       </div>
 
       <div class="btn-group">
-        <button class="btn-pink" onclick="downloadICS()">📅 Lưu Vào Lịch</button>
-        <button class="btn-outline" onclick="fireConfetti()">🎉 Bắn Pháo Giấy</button>
+        <button class="btn-rose" onclick="downloadICS()">📅 Lưu Vào Lịch</button>
+        <button class="btn-outline" onclick="fireConfetti()">🌸 Thả Hoa Chúc Mừng</button>
       </div>
     </div>
 
-    <!-- Map Card -->
+    <!-- Venues Card -->
     <div class="card">
-      <h2 class="sec-title">📍 Địa Điểm Tổ Chức</h2>
-      <p style="font-size: 0.95rem; font-weight: 600; margin-bottom: 12px;">
-        Trường Đại học Khoa học – ĐH Thái Nguyên<br>
-        <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-muted);">Phường Tân Thịnh, TP. Thái Nguyên, Thái Nguyên</span>
+      <h2 class="sec-title">Địa Điểm Tổ Chức</h2>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">
+        Trân trọng kính mời quý khách đến tham dự bữa tiệc chung vui tại hai gia đình
       </p>
+
+      <div class="venue-grid">
+        <!-- Groom Family -->
+        <div class="venue-box">
+          <div>
+            <div class="venue-role">Tư Gia Nhà Trai</div>
+            <div class="venue-name">Chú Rể Tô Hữu Bằng</div>
+            <div class="venue-addr">📍 An Thành, Hải Phòng</div>
+          </div>
+          <div class="btn-group" style="margin-top: 4px;">
+            <button class="btn-rose" style="padding: 8px 14px; font-size: 0.82rem;" onclick="switchMap('An Thành, Hải Phòng')">🗺️ Xem Bản Đồ</button>
+            <button class="btn-outline" style="padding: 7px 12px; font-size: 0.82rem;" onclick="copyText('An Thành, Hải Phòng', 'Đã sao chép địa chỉ Nhà Trai!')">📋 Sao Chép</button>
+          </div>
+        </div>
+
+        <!-- Bride Family -->
+        <div class="venue-box">
+          <div>
+            <div class="venue-role">Tư Gia Nhà Gái</div>
+            <div class="venue-name">Cô Dâu Lâm Thị Quy</div>
+            <div class="venue-addr">📍 Bình Gia, Lạng Sơn</div>
+          </div>
+          <div class="btn-group" style="margin-top: 4px;">
+            <button class="btn-rose" style="padding: 8px 14px; font-size: 0.82rem;" onclick="switchMap('Bình Gia, Lạng Sơn')">🗺️ Xem Bản Đồ</button>
+            <button class="btn-outline" style="padding: 7px 12px; font-size: 0.82rem;" onclick="copyText('Bình Gia, Lạng Sơn', 'Đã sao chép địa chỉ Nhà Gái!')">📋 Sao Chép</button>
+          </div>
+        </div>
+      </div>
+
       <div class="map-frame">
         <iframe
+          id="venue-map-iframe"
           width="100%"
           height="100%"
           frameborder="0"
           style="border:0"
-          src="https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Khoa%20h%E1%BB%8Dc%20-%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Th%C3%A1i%20Nguy%C3%AAn&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=An%20Th%C3%A0nh%2C%20H%E1%BA%A3i%20Ph%C3%B2ng&t=&z=13&ie=UTF8&iwloc=&output=embed"
           allowfullscreen>
         </iframe>
       </div>
       <div class="btn-group">
-        <a class="btn-pink" href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Khoa+h%E1%BB%8Dc+-+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Th%C3%A1i+Nguy%C3%AAn" target="_blank" rel="noopener">
-          🗺️ Mở Google Maps
+        <a id="gmaps-external-link" class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=An+Th%C3%A0nh%2C+H%E1%BA%A3i+Ph%C3%B2ng" target="_blank" rel="noopener">
+          🧭 Mở Trong Ứng Dụng Google Maps
         </a>
-        <button class="btn-outline" onclick="copyAddress()">📋 Sao Chép Địa Chỉ</button>
+      </div>
+    </div>
+
+    <!-- Wedding QR Gift Box -->
+    <div class="card">
+      <h2 class="sec-title">Hộp Mừng Cưới</h2>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">
+        Nếu không thể trực tiếp tham dự, bạn có thể gửi lời chúc và món quà nhỏ đến cô dâu chú rể qua mã QR dưới đây 💕
+      </p>
+
+      <div class="qr-grid">
+        <!-- Groom QR -->
+        <div class="qr-card">
+          <div class="qr-title">Mừng Cưới Chú Rể</div>
+          <div class="qr-img-wrap">
+            <!-- Bạn có thể thay src bên dưới bằng link ảnh QR thật của chú rể -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=A65267&data=MungCuoi-ChuRe-ToHuuBang" alt="QR Chú Rể Tô Hữu Bằng" />
+          </div>
+          <div class="bank-info">
+            <strong>TÔ HỮU BẰNG</strong><br>
+            Ngân hàng: <span>Cập nhật tên NH</span><br>
+            STK: <span id="stk-groom">0123456789</span>
+          </div>
+          <button class="btn-outline" style="padding: 7px 14px; font-size: 0.82rem;" onclick="copyText(document.getElementById('stk-groom').textContent, 'Đã sao chép STK Chú Rể!')">
+            📋 Sao Chép STK
+          </button>
+        </div>
+
+        <!-- Bride QR -->
+        <div class="qr-card">
+          <div class="qr-title">Mừng Cưới Cô Dâu</div>
+          <div class="qr-img-wrap">
+            <!-- Bạn có thể thay src bên dưới bằng link ảnh QR thật của cô dâu -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=A65267&data=MungCuoi-CoDau-LamThiQuy" alt="QR Cô Dâu Lâm Thị Quy" />
+          </div>
+          <div class="bank-info">
+            <strong>LÂM THỊ QUY</strong><br>
+            Ngân hàng: <span>Cập nhật tên NH</span><br>
+            STK: <span id="stk-bride">9876543210</span>
+          </div>
+          <button class="btn-outline" style="padding: 7px 14px; font-size: 0.82rem;" onclick="copyText(document.getElementById('stk-bride').textContent, 'Đã sao chép STK Cô Dâu!')">
+            📋 Sao Chép STK
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- RSVP & Wishes Card -->
     <div class="card">
-      <h2 class="sec-title">💖 Xác Nhận & Gửi Lời Chúc</h2>
+      <h2 class="sec-title">Xác Nhận &amp; Gửi Lời Chúc</h2>
       <form id="rsvp-form" onsubmit="submitWish(event)">
         <div class="form-group">
           <label>Tên của bạn 🌸</label>
           <input type="text" id="guest-name" class="form-control" placeholder="Nhập tên của bạn..." required />
         </div>
         <div class="form-group">
-          <label>Bạn sẽ tham dự chứ? 🎀</label>
+          <label>Bạn sẽ tham dự tiệc bên nào? 💍</label>
           <select id="guest-status" class="form-control">
-            <option value="Chắc chắn tham dự 💖">Chắc chắn tham dự 💖</option>
-            <option value="Đi cùng bạn bè ✨">Đi cùng bạn bè ✨</option>
-            <option value="Gửi lời chúc từ xa 🌸">Gửi lời chúc từ xa 🌸</option>
+            <option value="Tham dự Nhà Trai (Hải Phòng) 🥂">Tham dự Nhà Trai (Hải Phòng) 🥂</option>
+            <option value="Tham dự Nhà Gái (Lạng Sơn) 🌸">Tham dự Nhà Gái (Lạng Sơn) 🌸</option>
+            <option value="Gửi lời chúc mừng từ xa 💖">Gửi lời chúc mừng từ xa 💖</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Lời chúc gửi đến Lâm Thị Quy 💌</label>
-          <textarea id="guest-wish" class="form-control" rows="3" placeholder="Chúc mừng tân cử nhân xinh đẹp..." required></textarea>
+          <label>Lời chúc gửi đến Cô Dâu &amp; Chú Rể 💌</label>
+          <textarea id="guest-wish" class="form-control" rows="3" placeholder="Chúc hai bạn trăm năm hạnh phúc..." required></textarea>
         </div>
-        <button type="submit" class="btn-pink" style="width: 100%; justify-content: center;">
-          ✨ Gửi Xác Nhận & Lời Chúc
+        <button type="submit" class="btn-rose" style="width: 100%; justify-content: center;">
+          ✨ Gửi Xác Nhận &amp; Lời Chúc
         </button>
       </form>
 
       <div class="wish-list" id="wish-list">
         <div class="wish-item">
           <div class="wish-header">
-            <span class="wish-author">Hội Bạn Thân 💕</span>
-            <span class="wish-tag">Chắc chắn tham dự 💖</span>
+            <span class="wish-author">Bạn Thân Cô Dâu Chú Rể 💕</span>
+            <span class="wish-tag">Tham dự Nhà Trai 🥂</span>
           </div>
-          <div class="wish-text">Chúc mừng tân cử nhân Lâm Thị Quy! Chúc cậu luôn rạng rỡ, xinh đẹp và thành công trên chặng đường mới nhé! 🎓🌸</div>
+          <div class="wish-text">Chúc mừng hạnh phúc Hữu Bằng &amp; Lâm Quy! Chúc hai bạn trăm năm tình viên mãn, sớm có tin vui nhé! 🕊️🌸</div>
         </div>
       </div>
     </div>
@@ -566,21 +775,22 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Floating Cute Icons
-    const floatingIcons = ['🌸', '💖', '✨', '🎀', '🌷', '🎓'];
+    // Floating Romantic Petals
+    const floatingIcons = ['🌸', ' petals', '🕊️', '💕', '✨', '🌷'];
     const bgContainer = document.getElementById('floating-bg');
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 16; i++) {
       const el = document.createElement('div');
       el.className = 'floater';
-      el.textContent = floatingIcons[i % floatingIcons.length];
+      const icon = floatingIcons[i % floatingIcons.length];
+      el.textContent = icon === ' petals' ? '💮' : icon;
       el.style.left = Math.random() * 100 + 'vw';
-      el.style.animationDuration = (8 + Math.random() * 10) + 's';
+      el.style.animationDuration = (10 + Math.random() * 10) + 's';
       el.style.animationDelay = (Math.random() * 8) + 's';
-      el.style.fontSize = (16 + Math.random() * 14) + 'px';
+      el.style.fontSize = (15 + Math.random() * 12) + 'px';
       bgContainer.appendChild(el);
     }
 
-    // Toast helper
+    // Toast Helper
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -595,8 +805,25 @@
       startMusic();
     }
 
-    // Countdown Timer to 2026-11-20 14:00:00
-    const targetDate = new Date('2026-11-20T14:00:00+07:00').getTime();
+    // Switch Map between Groom & Bride venues
+    function switchMap(place) {
+      const encoded = encodeURIComponent(place);
+      document.getElementById('venue-map-iframe').src =
+        `https://maps.google.com/maps?q=${encoded}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('gmaps-external-link').href =
+        `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+      showToast('📍 Đã chuyển bản đồ tới: ' + place);
+    }
+
+    // Copy Helper
+    function copyText(text, toastMsg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(toastMsg);
+      });
+    }
+
+    // Countdown Timer to 2027-01-25 10:30:00
+    const targetDate = new Date('2027-01-25T10:30:00+07:00').getTime();
     function updateCountdown() {
       const now = Date.now();
       const diff = Math.max(0, targetDate - now);
@@ -617,15 +844,15 @@
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//ThiepMoiTotNghiep//LamThiQuy//VI',
+        'PRODID:-//ThiepCuoi//ToHuuBang-LamThiQuy//VI',
         'BEGIN:VEVENT',
-        'UID:graduation-lamthiquy-20261120@invite',
-        'DTSTAMP:20261117T120000Z',
-        'DTSTART:20261120T070000Z',
-        'DTEND:20261120T100000Z',
-        'SUMMARY:Lễ Tốt Nghiệp - Lâm Thị Quy 🎓',
-        'LOCATION:Trường Đại học Khoa học - Đại học Thái Nguyên, Phường Tân Thịnh, TP. Thái Nguyên',
-        'DESCRIPTION:Trân trọng kính mời bạn đến tham dự Lễ Tốt Nghiệp của Lâm Thị Quy!',
+        'UID:wedding-bang-quy-20270125@invite',
+        'DTSTAMP:20261128T090000Z',
+        'DTSTART:20270125T033000Z',
+        'DTEND:20270125T070000Z',
+        'SUMMARY:Lễ Thành Hôn - Tô Hữu Bằng & Lâm Thị Quy 💍',
+        'LOCATION:Nhà Trai: An Thành, Hải Phòng | Nhà Gái: Bình Gia, Lạng Sơn',
+        'DESCRIPTION:Trân trọng kính mời bạn đến chung vui Lễ Thành Hôn của Tô Hữu Bằng & Lâm Thị Quy!',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -634,18 +861,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Le-Tot-Nghiep-Lam-Thi-Quy.ics';
+      a.download = 'Le-Thanh-Hon-Huu-Bang-Lam-Quy.ics';
       a.click();
       URL.revokeObjectURL(url);
       showToast('📅 Đã tải file lịch (.ics)!');
-    }
-
-    // Copy Address
-    function copyAddress() {
-      const addr = 'Trường Đại học Khoa học – Đại học Thái Nguyên, Phường Tân Thịnh, TP. Thái Nguyên';
-      navigator.clipboard.writeText(addr).then(() => {
-        showToast('📋 Đã sao chép địa chỉ!');
-      });
     }
 
     // RSVP & Wish Wall
@@ -669,7 +888,7 @@
       list.prepend(item);
       document.getElementById('rsvp-form').reset();
       fireConfetti();
-      showToast('💖 Cảm ơn bạn đã gửi lời chúc!');
+      showToast('💖 Cảm ơn bạn đã gửi lời chúc phúc!');
     }
 
     function escapeHTML(str) {
@@ -678,11 +897,11 @@
       }[m]));
     }
 
-    // Cute Pastel Confetti
+    // Romantic Rose-Gold Confetti
     const canvas = document.getElementById('confetti-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    const colors = ['#FF6B9D', '#FF9EBB', '#FFD6E5', '#FFE066', '#FFA8C5', '#D6336C'];
+    const colors = ['#D98A9C', '#E8B4B8', '#FCE8ED', '#C5A059', '#F3D1DA', '#A65267'];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -692,16 +911,16 @@
     resizeCanvas();
 
     function fireConfetti() {
-      for (let i = 0; i < 90; i++) {
+      for (let i = 0; i < 85; i++) {
         particles.push({
-          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          x: canvas.width / 2 + (Math.random() - 0.5) * 150,
           y: canvas.height / 2,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 1.2) * 14,
+          vx: (Math.random() - 0.5) * 13,
+          vy: (Math.random() - 1.2) * 13,
           size: 6 + Math.random() * 6,
           color: colors[Math.floor(Math.random() * colors.length)],
           rot: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 12
+          vRot: (Math.random() - 0.5) * 10
         });
       }
     }
@@ -711,13 +930,15 @@
       particles.forEach((p, idx) => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.35;
+        p.vy += 0.32;
         p.rot += p.vRot;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate((p.rot * Math.PI) / 180);
         ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size / 2, p.size / 3, 0, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
         if (p.y > canvas.height + 20) particles.splice(idx, 1);
       });
@@ -725,11 +946,11 @@
     }
     animateConfetti();
 
-    // Gentle Web Audio Melody
+    // Soft Romantic Wedding Melody (Web Audio)
     let audioCtx = null;
     let isPlaying = false;
     let melodyTimer = null;
-    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+    const notes = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
     let noteIdx = 0;
 
     function playNote() {
@@ -739,13 +960,13 @@
       osc.type = 'sine';
       osc.frequency.value = notes[noteIdx % notes.length];
       noteIdx++;
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + 0.65);
-      melodyTimer = setTimeout(playNote, 700);
+      osc.stop(audioCtx.currentTime + 0.75);
+      melodyTimer = setTimeout(playNote, 780);
     }
 
     function startMusic() {
