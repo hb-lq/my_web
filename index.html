@@ -799,7 +799,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhSkc3MJIP4Ayu0uV8nz5_VHuNOhJsCnqARceuEg7aYVbJ9YoWuULS-KaxB7gDTN-J/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMP5WtVXPMF_12HewleaJWYQnCFVOUEsue9w3xSMECzU1GJzTtnVJojb50hdMKLgg/exec";
     const SIDE_LABEL = "Nhà Trai";
 
     // Floating Romantic Petals
@@ -902,98 +902,78 @@
       return item;
     }
 
-    // 7. Tải danh sách lời chúc từ Google Sheet
-async function loadWishes() {
-  const loadingEl = document.getElementById('wish-loading');
-  const wishList = document.getElementById('wish-list');
-  try {
-    const res = await fetch(GOOGLE_SCRIPT_URL);
-    const data = await res.json();
-    if (loadingEl) loadingEl.style.display = 'none';
-
-    if (Array.isArray(data)) {
-      data.forEach(item => {
-        if (!item.name && !item.wish) return;
-        const div = document.createElement('div');
-        div.className = 'wish-item';
-        div.innerHTML = `
-          <div class="wish-header">
-            <span class="wish-author">${escapeHtml(item.name)} 💕</span>
-            <span class="wish-tag">${escapeHtml(item.status || '')}</span>
-          </div>
-          <div class="wish-text">${escapeHtml(item.wish)}</div>
-        `;
-        wishList.appendChild(div);
-      });
+    // Load Wishes from Google Sheets on page load
+    async function loadWishes() {
+      const loadingEl = document.getElementById('wish-loading');
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (loadingEl) loadingEl.remove();
+        const rows = Array.isArray(data) ? data : (data.data || []);
+        if (rows.length > 0) {
+          const list = document.getElementById('wish-list');
+          list.innerHTML = '';
+          rows.forEach(entry => {
+            const n = entry.name || entry.Name || entry.hoTen || '';
+            const st = entry.status || entry.Status || entry.thamDu || 'Khách mời 💕';
+            const w = entry.wish || entry.Wish || entry.loiChuc || '';
+            if (n || w) {
+              list.appendChild(renderWishItem(n, st, w));
+            }
+          });
+        }
+      } catch (err) {
+        if (loadingEl) loadingEl.remove();
+        console.warn('Không thể tải lời chúc từ Google Sheets:', err);
+      }
     }
-  } catch (err) {
-    if (loadingEl) loadingEl.style.display = 'none';
-    console.error('Lỗi tải lời chúc:', err);
-  }
-}
 
-// 8. Gửi xác nhận & lời chúc về Google Sheet qua GET (action=add)
-async function submitWish(event) {
-  event.preventDefault();
+    // Submit RSVP & Wish to Google Sheets
+    async function submitWish(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const statusInput = document.getElementById('guest-status');
+      const wishInput = document.getElementById('guest-wish');
+      const submitBtn = document.getElementById('submit-btn');
 
-  const btn = document.getElementById('submit-btn');
-  const name = document.getElementById('guest-name').value.trim();
-  const status = document.getElementById('guest-status').value;
-  const wish = document.getElementById('guest-wish').value.trim();
+      const name = nameInput.value.trim();
+      const status = statusInput.value;
+      const wish = wishInput.value.trim();
+      if (!name || !wish) return;
 
-  if (!name || !wish) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Đang gửi về Google Sheet...';
 
-  btn.disabled = true;
-  btn.innerText = '⏳ Đang gửi...';
+      const formBody = new URLSearchParams();
+      formBody.append('name', name);
+      formBody.append('status', status);
+      formBody.append('wish', wish);
+      formBody.append('side', SIDE_LABEL);
+      formBody.append('payload', JSON.stringify({ name, status, wish, side: SIDE_LABEL }));
 
-  const params = new URLSearchParams({
-    action: 'add',
-    name: name,
-    status: status,
-    wish: wish
-  });
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: formBody.toString()
+        });
 
-  try {
-    const response = await fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`);
-    const result = await response.json();
-
-    if (result.result === 'success') {
-      const wishList = document.getElementById('wish-list');
-      const newItem = document.createElement('div');
-      newItem.className = 'wish-item';
-      newItem.innerHTML = `
-        <div class="wish-header">
-          <span class="wish-author">${escapeHtml(name)} 💕</span>
-          <span class="wish-tag">${escapeHtml(status)}</span>
-        </div>
-        <div class="wish-text">${escapeHtml(wish)}</div>
-      `;
-      wishList.prepend(newItem);
-
-      document.getElementById('rsvp-form').reset();
-      dropPetals(18);
-      showToast('Cảm ơn bạn đã gửi lời chúc! 💖');
-    } else {
-      showToast('Không lưu được dữ liệu, vui lòng kiểm tra lại!');
+        const list = document.getElementById('wish-list');
+        list.prepend(renderWishItem(name, status, wish));
+        document.getElementById('rsvp-form').reset();
+        fireConfetti();
+        showToast('💖 Đã gửi xác nhận & lời chúc về Google Sheet!');
+      } catch (err) {
+        showToast('⚠️ Lỗi kết nối mạng, vui lòng kiểm tra lại!');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✨ Gửi Xác Nhận & Lời Chúc';
+      }
     }
-  } catch (error) {
-    console.error('Lỗi gửi dữ liệu:', error);
-    showToast('Có lỗi kết nối, vui lòng thử lại!');
-  } finally {
-    btn.disabled = false;
-    btn.innerText = '✨ Gửi Xác Nhận & Lời Chúc';
-  }
-}
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-window.addEventListener('DOMContentLoaded', loadWishes);
+    window.addEventListener('DOMContentLoaded', loadWishes);
 
     // Romantic Rose-Gold Confetti
     const canvas = document.getElementById('confetti-canvas');
