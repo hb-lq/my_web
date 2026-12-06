@@ -811,6 +811,53 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybfkPhnE3V-1CLSdkU794QoPEdN9PiCiCGtsHngAN7GXo-UoAyPMkPQlPQQ7e1nTf-/exec";
+    async function submitWish(event) {
+      event.preventDefault();
+
+      const btn = document.getElementById('submit-btn');
+      const name = document.getElementById('guest-name').value.trim();
+      const status = document.getElementById('guest-status').value;
+      const wish = document.getElementById('guest-wish').value.trim();
+
+      if (!name || !wish) return;
+
+      btn.disabled = true;
+      btn.innerText = '⏳ Đang gửi...';
+
+  // Gắn dữ liệu trực tiếp lên URL để gửi qua GET (không bao giờ bị chặn)
+      const params = new URLSearchParams({
+        action: 'add',
+        name: name,
+        status: status,
+        wish: wish
+      });
+
+      try {
+        const response = await fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`);
+        const result = await response.json();
+
+        if (result.result === 'success') {
+          const wishList = document.getElementById('wish-list');
+          const newItem = document.createElement('div');
+          newItem.className = 'wish-item';
+          newItem.innerHTML = `
+          <div class="wish-header">
+          <span class="wish-author">${name} 💕</span>
+          <span class="wish-tag">${status}</span>
+          </div>
+        <div class="wish-text">${wish}</div>
+        `;
+          wishList.prepend(newItem);
+          document.getElementById('rsvp-form').reset();
+          alert('Cảm ơn bạn đã gửi xác nhận và lời chúc!');
+        }
+      } catch (error) {
+        console.error('Lỗi gửi dữ liệu:', error);
+        alert('Có lỗi kết nối, vui lòng thử lại!');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '✨ Gửi Xác Nhận & Lời Chúc';
+      }
     const SIDE_LABEL = "Nhà Trai";
 
     // Floating Romantic Petals
