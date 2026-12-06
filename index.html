@@ -453,49 +453,60 @@
       margin-top: 14px;
     }
 
-    .qr-single-card {
-      display: flex;
-      flex-direction: column; /* Xếp dọc từng phần từ trên xuống dưới */
-      align-items: center;    /* Căn giữa toàn bộ nội dung */
-      text-align: center;
-      gap: 12px;              /* Tạo khoảng cách đều giữa các phần */
-      padding: 20px 15px;
-    }
-
+   .qr-single-card {
+     display: flex !important;
+     flex-direction: column !important;
+     align-items: center !important;
+     text-align: center;
+     gap: 12px;
+     padding: 20px 15px;
+     width: 100%;
+     box-sizing: border-box;
+   }
+    
     .qr-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
       font-weight: 700;
       color: var(--rose-dark);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
-
+    
+    /* Sửa khung chứa để tự động co giãn theo nội dung thay vì cố định 210x225px */
     .qr-img-wrap {
-      width: 210px;
-      height: 225px;
-      margin: 0 auto 14px;
+      width: 100% !important;
+      max-width: 290px !important;
+      height: auto !important;
+      margin: 0 auto !important;
       background: #fff;
       border: 1.5px solid #EBC2CC;
       border-radius: 16px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      padding: 18px 14px !important;
+      display: flex !important;
+      flex-direction: column !important; /* Bắt buộc xếp dọc cả ảnh, chữ và nút bấm */
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px;
+      box-sizing: border-box;
+      overflow: visible !important;
     }
-
+    
     .qr-img-wrap img {
-      width: 150px !important;  /* Tăng kích thước mã QR cho dễ quét */
-      height: 150px !important;
+      width: 170px !important;
+      height: 170px !important;
+      max-width: none !important;
+      object-fit: contain !important;
       display: block;
-      margin: 0 auto;
+      margin: 0 auto !important;
+      border-radius: 8px;
     }
-
+    
     .bank-info {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-main);
       line-height: 1.6;
-      margin-bottom: 12px;
+      margin: 0 !important;
+      width: 100%;
     }
 
     .form-group {
