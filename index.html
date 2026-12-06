@@ -1021,81 +1021,38 @@
     animateConfetti();
 
     
-    // Giai điệu bài "Yes I Do" (911 & Đức Phúc) - Piano nhẹ nhàng
-    let audioCtx = null;
-    let isPlaying = false;
-    let melodyTimer = null;
+    // Phát bài hát "Yes I Do" (911 & Đức Phúc)
+let isPlaying = false;
 
-    const yesIDoMelody = [
-      [392.00, 340], [440.00, 340], [493.88, 340], [523.25, 680], [493.88, 340], [392.00, 720], [0, 220],
-      [440.00, 340], [493.88, 340], [523.25, 680], [493.88, 340], [392.00, 720], [0, 220],
-      [392.00, 320], [523.25, 340], [587.33, 340], [659.25, 660], [587.33, 340], [523.25, 340], [493.88, 420], [523.25, 860], [0, 260],
-      [523.25, 320], [587.33, 340], [659.25, 520], [587.33, 340], [523.25, 340], [493.88, 520], [440.00, 340], [392.00, 820], [0, 240],
-      [440.00, 340], [493.88, 340], [523.25, 640], [587.33, 340], [659.25, 680], [587.33, 340], [523.25, 950], [0, 420]
-    ];
-    let noteIdx = 0;
+// Thay 'yes-i-do.mp3' bằng đường dẫn hoặc link file nhạc của bạn
+const songAudio = new Audio('yes-i-do.mp3');
+songAudio.loop = true;   // Tự động phát lại khi hết bài
+songAudio.volume = 0.7;  // Âm lượng (từ 0.0 đến 1.0)
 
-    function playPianoTone(freq, durMs) {
-      if (!audioCtx || freq <= 0) return;
-      const now = audioCtx.currentTime;
-      const durSec = durMs / 1000;
-
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(freq, now);
-
-      osc2.type = 'triangle';
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const subGain = audioCtx.createGain();
-      subGain.gain.setValueAtTime(0.15, now);
-      osc2.connect(subGain);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.065, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec + 0.45);
-
-      osc1.connect(gain);
-      subGain.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + durSec + 0.48);
-      osc2.stop(now + durSec + 0.48);
-    }
-
-    function playNextNote() {
-      if (!isPlaying || !audioCtx) return;
-      const [freq, dur] = yesIDoMelody[noteIdx % yesIDoMelody.length];
-      noteIdx++;
-      playPianoTone(freq, dur);
-      melodyTimer = setTimeout(playNextNote, dur);
-    }
-
-    function startMusic() {
-      if (isPlaying) return;
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+function startMusic() {
+  if (isPlaying) return;
+  songAudio.play()
+    .then(() => {
       isPlaying = true;
       document.getElementById('music-toggle').textContent = '🎵 Yes I Do: Bật';
-      playNextNote();
-    }
+    })
+    .catch((err) => {
+      console.error("Không thể phát nhạc (kiểm tra đường dẫn file hoặc quyền tự động phát):", err);
+    });
+}
 
-    function stopMusic() {
-      isPlaying = false;
-      clearTimeout(melodyTimer);
-      document.getElementById('music-toggle').textContent = '🎵 Yes I Do: Tắt';
-    }
+function stopMusic() {
+  songAudio.pause();
+  // Nếu muốn tắt nhạc xong lần sau bật lại từ đầu bài thì mở comment dòng dưới:
+  // songAudio.currentTime = 0; 
+  isPlaying = false;
+  document.getElementById('music-toggle').textContent = '🎵 Yes I Do: Tắt';
+}
 
-    function toggleMusic() {
-      if (isPlaying) stopMusic();
-      else startMusic();
-    }
-
+function toggleMusic() {
+  if (isPlaying) stopMusic();
+  else startMusic();
+}
   </script>
 </body>
 </html>
