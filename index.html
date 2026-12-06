@@ -471,25 +471,29 @@
     }
 
     .qr-img-wrap {
-      width: 210px;
-      height: 225px;
+      width: 100%;
+      max-width: 280px;         /* Mở rộng chiều ngang để không bị ép chữ */
+      height: auto;             /* Tự giãn chiều cao theo nội dung bên trong */
       margin: 0 auto 14px;
       background: #fff;
       border: 1.5px solid #EBC2CC;
       border-radius: 16px;
-      padding: 8px;
+      padding: 20px 16px;
       display: flex;
+      flex-direction: column;   /* Xếp dọc: Ảnh QR -> Thông tin STK -> Nút sao chép */
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      gap: 12px;                /* Khoảng cách thoáng giữa các phần *
     }
-
+    
     .qr-img-wrap img {
-      width: 150px !important;  /* Tăng kích thước mã QR cho dễ quét */
-      height: 150px !important;
+      width: 160px !important;
+      height: 160px !important;
+      object-fit: contain;
       display: block;
       margin: 0 auto;
     }
+
 
     .bank-info {
       font-size: 0.94rem;
