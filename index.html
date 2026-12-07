@@ -270,13 +270,18 @@
     }
 
     .couple-names {
+      font-family: 'Great Vibes', cursive; /* Giữ nguyên phông chữ viết tay mềm mại */
+      font-size: 2.65rem;                  /* Giữ nguyên cỡ chữ lớn */
+      color: var(--rose-dark, #9e475d);    /* Giữ nguyên màu hồng đậm */
+      font-weight: 400;
+      line-height: 1.25;
       display: flex;
-      flex-direction: column; /* Ép xếp thành 3 dòng dọc trên mọi màn hình */
+      flex-direction: column;              /* Tách thành 3 dòng dọc */
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 4px; /* Khoảng cách giữa các dòng */
-      line-height: 1.25;
+      gap: 4px;
+      margin: 14px 0;
     }
 
     @media (max-width: 560px) {
@@ -677,7 +682,7 @@
 
       <div class="couple-names">
         <span>Hữu Bằng</span>
-        <span class="couple-names">💍</span>
+        <span class="couple-amp">💍</span>
         <span>Lâm Quy</span>
       </div>
 
