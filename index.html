@@ -270,11 +270,13 @@
     }
 
     .couple-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.1rem;
-      color: var(--rose-dark);
+      display: flex;
+      flex-direction: column; /* Ép xếp thành 3 dòng dọc trên mọi màn hình */
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px; /* Khoảng cách giữa các dòng */
       line-height: 1.25;
-      margin: 8px 0 14px;
     }
 
     @media (max-width: 560px) {
@@ -284,9 +286,10 @@
     }
 
     .couple-amp {
-      font-size: 2.2rem;
-      color: var(--gold-accent);
-      margin: 0 8px;
+      display: block;
+      font-size: 1.8rem; /* Chỉnh kích thước biểu tượng hoặc chữ & ở giữa */
+      line-height: 1;
+      margin: 2px 0;
     }
 
     .invite-quote {
