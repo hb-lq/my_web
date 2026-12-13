@@ -18,6 +18,57 @@
       --text-main: #4A3B3E;
       --text-muted: #856E73;
     }
+     /* Khung 1 ảnh đầu thiệp */
+.hero-photo-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 14px auto 18px !important;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--rose-border, #ebc2cc);
+  box-shadow: 0 8px 20px rgba(158, 71, 93, 0.12);
+  box-sizing: border-box;
+}
+
+.hero-photo-wrap img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 400px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Khung 2 ảnh cuối thiệp xếp song song gọn trong thẻ */
+.footer-gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: 12px;
+  box-sizing: border-box;
+}
+
+.footer-photo-item {
+  width: 100% !important;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--rose-border, #ebc2cc);
+  box-shadow: 0 6px 16px rgba(158, 71, 93, 0.08);
+  aspect-ratio: 3 / 4;
+  box-sizing: border-box;
+}
+
+.footer-photo-item img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
 
     * {
       box-sizing: border-box;
@@ -680,6 +731,10 @@
     <div class="card">
       <span class="badge">✨ Thiệp mời cưới • Nhà Trai ✨</span>
       <div class="main-heading">Thiệp mời cưới</div>
+      <!-- 1 ẢNH ĐẦU THIỆP -->
+      <div class="hero-photo-wrap">
+        <img src="anh-dau.JPG" alt="Ảnh cưới Hữu Bằng & Lâm Quy" />
+      </div>
 
       <!-- Two Families Info -->
       <div class="family-grid">
@@ -860,6 +915,21 @@
       </div>
     </div>
   </div>
+    <!-- 2 ẢNH CUỐI THIỆP -->
+    <div class="card">
+      <h2 class="sec-title">Khoảnh Khắc Hạnh Phúc</h2>
+      <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
+        Hẹn gặp bạn trong ngày vui trọng đại của chúng mình 💕
+      </p>
+      <div class="footer-gallery-grid">
+        <div class="footer-photo-item">
+          <img src="anh-cuoi-1.jpg" alt="Khoảnh khắc cưới 1" />
+        </div>
+        <div class="footer-photo-item">
+          <img src="anh-cuoi-2.JPG" alt="Khoảnh khắc cưới 2" />
+        </div>
+      </div>
+    </div>
 
   <div class="toast" id="toast"></div>
 
